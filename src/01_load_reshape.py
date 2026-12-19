@@ -45,7 +45,7 @@ def quality_checks(con) -> dict:
                   COUNT(*) FILTER (WHERE units = 0 AND is_launched),
                   COUNT(*) FILTER (WHERE is_launched),
                   SUM(units),
-                  SUM(revenue)
+                  SUM(CAST(ROUND(revenue * 100) AS BIGINT)) / 100.0
            FROM read_parquet('{sales_long}')"""
     )
     # When did each item-store get its first price ("launch")? Share already on sale on day 1.
@@ -70,7 +70,7 @@ def quality_checks(con) -> dict:
                       FROM read_parquet('{sales_long}') GROUP BY ALL),
                 m AS (SELECT store_id, MEDIAN(u) AS med FROM d GROUP BY store_id)
            SELECT d.store_id, CAST(d.date AS VARCHAR) AS date, d.u
-           FROM d JOIN m USING (store_id) WHERE d.u < 0.1 * m.med ORDER BY d.date""".format(
+           FROM d JOIN m USING (store_id) WHERE d.u < 0.1 * m.med ORDER BY d.date, d.store_id""".format(
             **db.default_params()
         )
     ).df()

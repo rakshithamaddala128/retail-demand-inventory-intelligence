@@ -17,9 +17,12 @@ COPY (
         GROUP BY ALL
     ),
     week_stats AS (            -- weekly demand mean & standard deviation, full weeks on sale only
+        -- std computed from exact integer sums: sqrt(n*sum(u^2) - sum(u)^2) / n  (same as STDDEV_POP,
+        -- but identical on every run because integer sums have no rounding)
         SELECT item_id, store_id,
-               AVG(week_units)        AS mean_weekly_units,
-               STDDEV_POP(week_units) AS sd_weekly_units,
+               SUM(week_units) / COUNT(*)                                            AS mean_weekly_units,
+               sqrt(COUNT(*) * SUM(week_units * week_units) - SUM(week_units) * SUM(week_units)) / COUNT(*)
+                                                                                     AS sd_weekly_units,
                COUNT(*)               AS full_weeks,
                COUNT(*) FILTER (WHERE week_units > 0) AS selling_weeks
         FROM weekly
@@ -30,13 +33,16 @@ COPY (
         SELECT item_id, store_id,
                ANY_VALUE(dept_id) AS dept_id,
                ANY_VALUE(cat_id)  AS cat_id,
-               COALESCE(SUM(revenue), 0)                             AS revenue,
+               COALESCE(SUM(CAST(ROUND(revenue * 100) AS BIGINT)) / 100.0, 0) AS revenue,
                SUM(units)                                            AS units,
                COUNT(*) FILTER (WHERE is_launched)                   AS launched_days,
                COUNT(*) FILTER (WHERE is_launched AND units > 0)     AS selling_days,
-               AVG(units) FILTER (WHERE units > 0)                   AS mean_sale_size,
-               STDDEV_POP(units) FILTER (WHERE units > 0)            AS sd_sale_size,
-               AVG(sell_price)                                       AS avg_price
+               SUM(units) FILTER (WHERE units > 0)
+                   / COUNT(*) FILTER (WHERE units > 0)               AS mean_sale_size,
+               sqrt(COUNT(*) FILTER (WHERE units > 0) * SUM(CAST(units AS BIGINT) * units) FILTER (WHERE units > 0)
+                    - SUM(units) FILTER (WHERE units > 0) * SUM(units) FILTER (WHERE units > 0))
+                   / COUNT(*) FILTER (WHERE units > 0)               AS sd_sale_size,
+               SUM(CAST(ROUND(sell_price * 100) AS BIGINT)) / COUNT(sell_price) / 100.0 AS avg_price
         FROM base
         GROUP BY item_id, store_id
     )

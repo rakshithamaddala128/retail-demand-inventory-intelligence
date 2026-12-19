@@ -24,18 +24,18 @@ All numbers come from `python run_all.py` on the real M5 data. Each one can be t
 
 ## Bullet 2: forecasting (holds)
 
-> **Forecast 28-day demand for 10 stores × 3 categories with LightGBM (WAPE 7.6% vs 11.4% for a seasonal-naive and 22.2% for a naive baseline), using leakage-safe direct forecasting with lags ≥ 28 days.**
+> **Forecast 28-day demand for 10 stores × 3 categories with LightGBM (WAPE 7.8% vs 11.4% for a seasonal-naive and 22.2% for a naive baseline), using leakage-safe direct forecasting with lags ≥ 28 days.**
 
 | Number | Source |
 |---|---|
-| WAPE 7.6% | `phase4_summary.json` → `overall.lightgbm.wape` = 0.0757 |
+| WAPE 7.8% | `phase4_summary.json` → `overall.lightgbm.wape` = 0.0775 |
 | 11.4% seasonal naive | `phase4_summary.json` → `overall.seasonal_naive.wape` = 0.1138 |
-| 22.2% naive | `phase4_summary.json` → `overall.naive.wape` = 0.2216 |
+| 22.2% naive | `phase4_summary.json` → `overall.naive.wape` = 0.2219 |
 | Test window | `phase4_summary.json` → `test_dates` = 2016-04-25 to 2016-05-22 |
 
-*Honesty note:* the template asked only for the naive comparison (7.6% vs 22.2%). **Include the
+*Honesty note:* the template asked only for the naive comparison (7.8% vs 22.2%). **Include the
 seasonal-naive baseline too.** Naive is a weak baseline, and interviewers respect beating the
-stronger one: a 33% error reduction (1 − 7.6/11.4). It's one 28-day test window; say so if asked.
+stronger one: a 32% error reduction (1 − 7.75/11.38). It's one 28-day test window; say so if asked.
 
 ## Bullet 3: stock-outs (holds, reworded to show it is an estimate)
 

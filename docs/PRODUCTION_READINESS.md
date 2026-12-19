@@ -20,7 +20,7 @@ The checklist below covers the guardrails that do apply.
 - [x] Every assumption (lead time, service level, thresholds) lives in `src/utils/config.py` and is
   stated in the README.
 
-- [x] Full pipeline verified on the real data: `python run_all.py` finished in 2.5 minutes.
+- [x] Full pipeline verified on the real data: `python run_all.py` finishes in about 3 minutes.
   28 tests pass and lint is clean.
 - [x] The smoke test redirects all outputs to a temp folder and checks that the real notebook is
   not overwritten.
@@ -36,7 +36,11 @@ The checklist below covers the guardrails that do apply.
 ## Pending / accepted
 - [ ] **Local pre-commit secret scanner (gitleaks).** Not installed locally yet; CI runs gitleaks on
   every push. To add it locally: install gitleaks and the `pre-commit` hook.
-- [ ] Turn on Dependabot and protect the `main` branch once the repo is on GitHub.
+- [x] Dependabot version updates configured (`.github/dependabot.yml`: pip and GitHub Actions, weekly).
+- [x] Reproducible results: aggregated prices and revenue are rounded in SQL and LightGBM runs in
+  deterministic mode. Two full runs give identical result files.
+- [ ] Protect the `main` branch (GitHub → Settings → Branches). This needs the repo owner's login,
+  so it can't be done from the pipeline.
 - [ ] Accepted risk: **Windows Smart App Control** blocked some compiled library files (SciPy,
   statsmodels) the first time they loaded, then allowed them. Nothing was bypassed. If a step
   fails with "An Application Control policy has blocked this file", simply rerun it.

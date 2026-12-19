@@ -21,6 +21,7 @@ STEPS = [
     "src/06_stockouts.py",
     "src/07_powerbi_export.py",
     "src/08_run_notebook.py",
+    "src/09_dashboard_preview.py",
 ]
 
 

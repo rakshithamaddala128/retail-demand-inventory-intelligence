@@ -26,16 +26,16 @@
     "avg_stockout_days_no_ss": 13.910969412215936,
     "share_skus_with_stockout_no_ss": 0.9393518074599674,
     "median_days_cover_no_ss": 8.530756032023373,
-    "avg_inventory_value_no_ss": 1006179.5989110757
+    "avg_inventory_value_no_ss": 1006179.5989110756
   },
   "by_abc": {
     "A": {
       "skus": 11452,
-      "fill_rate_ss": 0.9453724220186378,
+      "fill_rate_ss": 0.945372422018638,
       "avg_stockout_days_ss": 5.478868319944114,
       "share_skus_with_stockout_ss": 0.5746594481313307,
       "median_days_cover_ss": 12.280194482662049,
-      "avg_inventory_value_ss": 1167482.1310398872,
+      "avg_inventory_value_ss": 1167482.131039887,
       "fill_rate_no_ss": 0.8718384703847761,
       "avg_stockout_days_no_ss": 14.988473629060426,
       "share_skus_with_stockout_no_ss": 0.9331121201536849,
@@ -53,7 +53,7 @@
       "avg_stockout_days_no_ss": 12.599085689985117,
       "share_skus_with_stockout_no_ss": 0.9469487561131192,
       "median_days_cover_no_ss": 8.974358896817748,
-      "avg_inventory_value_no_ss": 176369.2881027554
+      "avg_inventory_value_no_ss": 176369.28810275538
     }
   },
   "by_xyz": {
@@ -63,12 +63,12 @@
       "avg_stockout_days_ss": 1.7988481528304536,
       "share_skus_with_stockout_ss": 0.4747857845202978,
       "median_days_cover_ss": 12.166691434530154,
-      "avg_inventory_value_ss": 703630.979405839,
+      "avg_inventory_value_ss": 703630.9794058389,
       "fill_rate_no_ss": 0.9340575871682919,
       "avg_stockout_days_no_ss": 9.833965444584914,
       "share_skus_with_stockout_no_ss": 0.9432504565247928,
       "median_days_cover_no_ss": 8.294647108592406,
-      "avg_inventory_value_no_ss": 513076.0525283378
+      "avg_inventory_value_no_ss": 513076.0525283377
     },
     "Y": {
       "skus": 11600,
@@ -81,20 +81,20 @@
       "avg_stockout_days_no_ss": 14.700086206896552,
       "share_skus_with_stockout_no_ss": 0.9418965517241379,
       "median_days_cover_no_ss": 8.786839937677195,
-      "avg_inventory_value_no_ss": 419061.8325341542
+      "avg_inventory_value_no_ss": 419061.83253415406
     },
     "Z": {
       "skus": 2139,
-      "fill_rate_ss": 0.6592340400547364,
+      "fill_rate_ss": 0.6592340400547363,
       "avg_stockout_days_ss": 14.187938288920057,
       "share_skus_with_stockout_ss": 0.7377279102384292,
       "median_days_cover_ss": 16.100924619882115,
-      "avg_inventory_value_ss": 115391.15208908178,
+      "avg_inventory_value_ss": 115391.15208908173,
       "fill_rate_no_ss": 0.5061140212348919,
       "avg_stockout_days_no_ss": 23.200561009817672,
       "share_skus_with_stockout_no_ss": 0.9125759700794764,
       "median_days_cover_no_ss": 9.163461370202599,
-      "avg_inventory_value_no_ss": 74041.71384858381
+      "avg_inventory_value_no_ss": 74041.7138485838
     }
   },
   "by_demand_type": {
@@ -104,12 +104,12 @@
       "avg_stockout_days_ss": 5.195070913740991,
       "share_skus_with_stockout_ss": 0.5923041153220181,
       "median_days_cover_ss": 14.282160712534857,
-      "avg_inventory_value_ss": 929509.1111480147,
+      "avg_inventory_value_ss": 929509.1111480144,
       "fill_rate_no_ss": 0.7998514256078206,
       "avg_stockout_days_no_ss": 14.270867240176702,
       "share_skus_with_stockout_no_ss": 0.9450709137409905,
       "median_days_cover_no_ss": 8.666596002107639,
-      "avg_inventory_value_no_ss": 601814.3945318002
+      "avg_inventory_value_no_ss": 601814.3945318001
     },
     "regular": {
       "skus": 3654,
@@ -117,7 +117,7 @@
       "avg_stockout_days_ss": 3.5347564313081556,
       "share_skus_with_stockout_ss": 0.5410509031198686,
       "median_days_cover_ss": 11.03383180472099,
-      "avg_inventory_value_ss": 530231.279676426,
+      "avg_inventory_value_ss": 530231.2796764259,
       "fill_rate_no_ss": 0.9197037434572108,
       "avg_stockout_days_no_ss": 12.21647509578544,
       "share_skus_with_stockout_no_ss": 0.9124247400109469,
@@ -125,6 +125,6 @@
       "avg_inventory_value_no_ss": 404365.20437927556
     }
   },
-  "extra_inventory_value_for_safety_stock": 453560.79191336466,
+  "extra_inventory_value_for_safety_stock": 453560.7919133648,
   "median_recommended_safety_stock_units": 5.1447633800263635
 }

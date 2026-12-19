@@ -18,7 +18,7 @@ It is written for a store-operations or supply-chain manager.
 |---|---|
 | Which products matter most? | **37.9% of item-store SKUs bring 80% of revenue** (last 52 weeks). That is much flatter than the classic 80/20 rule. The 19% of SKUs that are high-value *and* steady (AX) bring 48% of revenue. |
 | How predictable is demand? | Only 24% of SKUs have steady weekly demand (X, CV ≤ 0.5). **36.9% are intermittent even week to week** (Syntetos-Boylan ADI > 1.32), bringing 15.9% of revenue. At daily level, 88% are intermittent. |
-| Can we forecast it? | A LightGBM model forecasts 28 days ahead by store and category with **7.6% WAPE**, against 11.4% for seasonal naive and 22.2% for naive. That's a 33% cut in error compared with the best baseline. |
+| Can we forecast it? | A LightGBM model forecasts 28 days ahead by store and category with **7.8% WAPE**, against 11.4% for seasonal naive and 22.2% for naive. That's a 32% cut in error compared with the best baseline. |
 | Does safety stock pay off? *(simulated)* | Over the last 6 months, safety stock at a 95% service level raises the **simulated fill rate from 86.2% to 94.4%**. Stock-out days per SKU fall from 13.9 to 4.9, for about $454k of extra average inventory. It works for steady SKUs (98.6% fill) but not for erratic ones (65.9%). |
 | Where are we losing sales? *(inferred)* | About **$830k of sales (1.8% of revenue) was probably lost to stock-outs** in the last year. 94% of it is on A-class SKUs. The top store is **CA_3**, the top department **FOODS_3**, and the top pair **CA_3 / FOODS_3** at an estimated $68k. |
 | What drives demand? | Weekends sell 30–44% more than midweek. SNAP (food-stamp) days lift Foods by **+10% (CA), +15% (TX) and +30% (WI)**. Labor Day adds +21%, and New Year (−25%) and Thanksgiving (−17%) are quiet. Prices are inelastic: a 10% price rise goes with 3–8% fewer units. |
@@ -30,6 +30,22 @@ It is written for a store-operations or supply-chain manager.
 
 More charts are in [reports/figures/](reports/figures/), and the full story with takeaways is in
 [notebooks/analysis.ipynb](notebooks/analysis.ipynb).
+
+## Dashboard (3 pages)
+
+The dashboard is designed for Power BI: the star-schema CSVs come from step 07 and the build guide
+is [POWERBI_GUIDE.md](POWERBI_GUIDE.md). The pages below are a **preview drawn in Python** from the
+same CSVs. Every card is computed with the same formulas as the guide's DAX measures, and step 09
+checks that they reproduce the pipeline's numbers exactly.
+
+**Page 1: Demand overview**
+![Dashboard page 1](reports/dashboard/page1_demand_overview.png)
+
+**Page 2: ABC-XYZ and inventory policy** *(simulated KPIs)*
+![Dashboard page 2](reports/dashboard/page2_abc_xyz_inventory_policy.png)
+
+**Page 3: Forecast accuracy and stock-out risk** *(lost sales are inferred)*
+![Dashboard page 3](reports/dashboard/page3_forecast_stockout_risk.png)
 
 ## Recommendations
 
@@ -84,8 +100,8 @@ All assumptions and thresholds are in [src/utils/config.py](src/utils/config.py)
 
 ## How to run
 
-Requirements: Python 3.12 on Windows, macOS or Linux. The pipeline takes about 2.5 minutes (measured
-on this project's laptop: 8 cores, 16 GB RAM). DuckDB's memory is capped at 4 GB (`RDI_DUCKDB_MEMORY`), and it spills to disk above that.
+Requirements: Python 3.12 on Windows, macOS or Linux. The pipeline takes about 3 minutes (measured
+on this project's laptop: 8 cores, 16 GB RAM). Results are reproducible: two full runs give identical numbers. DuckDB's memory is capped at 4 GB (`RDI_DUCKDB_MEMORY`), and it spills to disk above that.
 
 ```bash
 python -m venv .venv
@@ -93,7 +109,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 # Put m5-forecasting-accuracy.zip in your Downloads folder (or pass its path to step 00), then:
-python run_all.py                 # all steps: unzip -> phases 1-7 -> re-run the notebook
+python run_all.py                 # all steps: unzip -> phases 1-7 -> notebook -> dashboard preview
 python run_all.py --from 4        # rerun from a given step
 ```
 
@@ -105,6 +121,7 @@ Outputs:
 - `reports/figures/`: charts
 - `reports/results/`: every number quoted here
 - `notebooks/analysis.ipynb`: the analysis story
+- `reports/dashboard/`: the 3-page dashboard preview
 
 ### Tests and lint
 
@@ -117,10 +134,10 @@ ruff check .
 
 ```
 sql/        01_unpivot_sales, 02_revenue, 03_aggregates, 04_item_store_stats (DuckDB)
-src/        00-08 numbered pipeline steps; utils/ = tested helpers (classification, metrics,
+src/        00-09 numbered pipeline steps; utils/ = tested helpers (classification, metrics,
             inventory, stockouts, plotting, config)
 notebooks/  analysis.ipynb
-reports/    figures/ and results/
+reports/    figures/, results/ and dashboard/
 tests/      pytest tests + synthetic M5-format data generator
 run_all.py  one command for the whole pipeline
 ```

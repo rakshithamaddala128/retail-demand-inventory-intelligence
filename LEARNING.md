@@ -30,7 +30,7 @@ cells gets a stocking rule.
 **Phase 4: Forecasting.** Predict the next 28 days of units for each store × category (30 series).
 The last 28 days are hidden, the model is trained on everything before them, and its forecast is
 compared with what actually happened:
-- **LightGBM:** WAPE 7.6%
+- **LightGBM:** WAPE 7.8%
 - **Repeat last week (seasonal naive):** 11.4%
 - **Repeat yesterday (naive):** 22.2%
 
@@ -101,7 +101,7 @@ guide explains how to build a 3-page dashboard from them.
 **1. What problem does this project solve?**
 A store manager has to decide what to stock, how much, and where sales are leaking. I used 5 years
 of Walmart sales for 30,490 product-store combinations to rank products by value and
-predictability. I forecast demand (7.6% WAPE), set safety stock and reorder points, and estimated
+predictability. I forecast demand (7.8% WAPE), set safety stock and reorder points, and estimated
 that about $830k a year is probably lost to stock-outs.
 
 **2. Why DuckDB and not pandas?**
@@ -145,8 +145,8 @@ a 10% price rise goes with 3–8% fewer units. It's correlational, because promo
 **9. Walk me through your forecasting setup.**
 There are 30 store × category series. The last 28 days are held out and the 28 before them are used
 for early stopping. One LightGBM model covers all series, using calendar, lag, rolling-mean, price,
-event and SNAP features. It scored 7.6% WAPE, against 11.4% for seasonal naive and 22.2% for naive,
-which is 33% less error than the best baseline.
+event and SNAP features. It scored 7.8% WAPE, against 11.4% for seasonal naive and 22.2% for naive,
+which is 32% less error than the best baseline.
 
 **10. How did you avoid data leakage?**
 I used direct forecasting with all sales lags ≥ 28 days, so every feature for the 28 forecast days
@@ -156,7 +156,7 @@ never used for training or for choosing hyperparameters.
 **11. Why WAPE instead of MAPE?**
 MAPE divides by each day's actual sales, so near-zero days blow it up, and zero days break it. WAPE
 divides total error by total sales, so it reads as "we were off by X% of units". I report MAPE as
-well (8.6%), because store × category totals never hit zero in the test window.
+well (8.7%), because store × category totals never hit zero in the test window.
 
 **12. Explain the safety stock formula and your result.**
 SS = z × σ_daily × √lead-time, and reorder point = average daily demand × lead time + SS. I used

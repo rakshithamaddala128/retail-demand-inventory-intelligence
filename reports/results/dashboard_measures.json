@@ -1,0 +1,60 @@
+{
+  "measures": {
+    "Revenue": 44534416.0,
+    "Units": 14386461,
+    "Avg Price": 3.095578266260201,
+    "Active SKUs": 30490,
+    "Intermittent SKU %": 0.3689734339127583,
+    "WAPE LightGBM": 0.07751985770001397,
+    "WAPE Seasonal Naive": 0.11383998882902893,
+    "WAPE Naive": 0.22192400492302097,
+    "Est. Lost Sales $": 829635.0519900001,
+    "SKUs with Stock-out": 6419,
+    "Sim Fill Rate (with SS)": 0.9439186067876697,
+    "Sim Fill Rate (no SS)": 0.8623036697396786,
+    "Sim Days of Cover (with SS)": 12.292169772901822,
+    "Sim Days of Cover (no SS)": 8.703328468926838
+  },
+  "checks_vs_pipeline": {
+    "WAPE LightGBM": {
+      "dashboard": 0.07751985770001397,
+      "pipeline": 0.07751983393640495,
+      "match": true
+    },
+    "WAPE Seasonal Naive": {
+      "dashboard": 0.11383998882902893,
+      "pipeline": 0.11383998882902893,
+      "match": true
+    },
+    "WAPE Naive": {
+      "dashboard": 0.22192400492302097,
+      "pipeline": 0.22192400492302097,
+      "match": true
+    },
+    "Est. Lost Sales $": {
+      "dashboard": 829635.0519900001,
+      "pipeline": 829635.08510582,
+      "match": true
+    },
+    "SKUs with Stock-out": {
+      "dashboard": 6419,
+      "pipeline": 6419,
+      "match": true
+    },
+    "Sim Fill Rate (with SS)": {
+      "dashboard": 0.9439186067876697,
+      "pipeline": 0.9439186070219908,
+      "match": true
+    },
+    "Sim Fill Rate (no SS)": {
+      "dashboard": 0.8623036697396786,
+      "pipeline": 0.8623036699818144,
+      "match": true
+    },
+    "Intermittent SKU %": {
+      "dashboard": 0.3689734339127583,
+      "pipeline": 0.3689734339127583,
+      "match": true
+    }
+  }
+}

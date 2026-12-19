@@ -60,8 +60,8 @@ def main() -> None:
     dim_item = classes.merge(policy, on="item_store_id", how="left").rename(
         columns={"revenue": "revenue_52w", "units": "units_52w"})
     dim_item = dim_item[["item_store_id", "item_id", "dept_id", "cat_id", "store_id", "revenue_52w",
-                         "units_52w", "avg_price", "abc", "xyz", "abc_xyz", "cv_weekly", "adi",
-                         "intermittent", "sbc_class", "policy", *pol_cols.values()]]
+                         "units_52w", "avg_price", "abc", "xyz", "abc_xyz", "cv_weekly", "adi", "adi_weekly",
+                         "intermittent", "intermittent_weekly", "sbc_class", "policy", *pol_cols.values()]]
     dim_item.to_csv(out / "dim_item.csv", index=False, float_format="%.4f")
 
     # ---- fact_sales_weekly (last 52 Walmart weeks, SKUs on sale) ----

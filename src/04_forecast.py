@@ -38,6 +38,8 @@ PARAMS = {
     "lambda_l2": 1.0,
     "verbose": -1,
     "seed": 42,
+    "deterministic": True,    # same result on every run (with force_row_wise)
+    "force_row_wise": True,
     "num_threads": 4,
 }
 

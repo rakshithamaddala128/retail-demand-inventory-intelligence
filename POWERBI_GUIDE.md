@@ -28,6 +28,7 @@ This guide explains how to build the 3-page dashboard in **Power BI Desktop** fr
    - `date`, `week_start`, `start_date`, `end_date`: **Date**
    - `is_test`, `intermittent`, `counted_as_lost_sales`, `ongoing_at_data_end`, `snap_*`: **True/False**
    - IDs (`item_store_id`, `store_id`, …): **Text**. Money columns: **Fixed decimal number**.
+   - `intermittent_weekly`: **True/False**
 3. Add a small category table so one slicer filters both facts. Go to **Modeling → New table**:
    ```DAX
    dim_category = DISTINCT ( dim_item[cat_id] )
@@ -74,7 +75,8 @@ Revenue Share =
     DIVIDE ( [Revenue 52w], CALCULATE ( [Revenue 52w], REMOVEFILTERS ( dim_item[abc], dim_item[xyz] ) ) )
 SKU Share =
     DIVIDE ( [SKU Count], CALCULATE ( [SKU Count], REMOVEFILTERS ( dim_item[abc], dim_item[xyz] ) ) )
-Intermittent SKU % = DIVIDE ( CALCULATE ( [SKU Count], dim_item[intermittent] = TRUE () ), [SKU Count] )
+-- Weekly Syntetos-Boylan flag (ADI > 1.32 on weekly buckets); dim_item[intermittent] is the daily flag
+Intermittent SKU % = DIVIDE ( CALCULATE ( [SKU Count], dim_item[intermittent_weekly] = TRUE () ), [SKU Count] )
 
 -- ---------- Forecast accuracy (hold-out days only) ----------
 Actual Units (Test) = CALCULATE ( SUM ( fact_forecast[actual_units] ), fact_forecast[is_test] = TRUE () )
@@ -139,7 +141,7 @@ Household `#F47230`, Hobbies `#00B894`.
 | **Line chart** | X: `dim_date[date]` (switch off the date hierarchy, so it plots one point per week start); Y: Revenue; Legend: `dim_item[cat_id]` | Trend and seasonality over the year |
 | **Clustered bar chart** | Y: `dim_store[store_id]`; X: Revenue | Compare stores; bars sort easily |
 | **Bar chart** | Y: `dim_item[dept_id]`; X: Revenue | Which departments matter |
-| **Column chart** | X: `dim_date[weekday]` (sort by `weekday_num`); Y: Units | Day-of-week pattern |
+| **Column chart** | X: `dim_store[state_name]`; Y: Revenue | Compare states. (The weekday pattern can't be shown here, because the sales fact is weekly; see the notebook for it.) |
 
 ### Page 2: ABC-XYZ and inventory policy
 | Visual | Fields | Why this visual |

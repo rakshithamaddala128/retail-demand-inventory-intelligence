@@ -6,7 +6,7 @@
 COPY (
     SELECT year(date) AS year, state_id, store_id, cat_id,
            SUM(units)   AS units,
-           SUM(revenue) AS revenue,
+           SUM(CAST(ROUND(revenue * 100) AS BIGINT)) / 100.0 AS revenue,
            COUNT(DISTINCT date) AS days_covered
     FROM read_parquet('{sales_long}')
     WHERE is_launched
