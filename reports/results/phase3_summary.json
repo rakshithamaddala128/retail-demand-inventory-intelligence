@@ -1,0 +1,40 @@
+{
+  "window_d_num": [
+    1578,
+    1941
+  ],
+  "active_skus": 30490,
+  "skus_not_on_sale_in_window": 0,
+  "total_revenue_window": 45041697.91,
+  "share_skus_class_A": 0.3787143325680551,
+  "revenue_share_class_A": 0.8000019699967835,
+  "share_skus_class_B": 0.3124631026566087,
+  "share_skus_class_C": 0.30882256477533615,
+  "xyz_share": {
+    "X": 0.23689734339127583,
+    "Y": 0.4935716628402755,
+    "Z": 0.2695309937684487
+  },
+  "cv_weekly_quantiles": {
+    "0.1": 0.384,
+    "0.25": 0.51,
+    "0.5": 0.725,
+    "0.75": 1.028,
+    "0.9": 1.389
+  },
+  "skus_too_new_for_cv": 0,
+  "share_intermittent": 0.879993440472286,
+  "share_intermittent_in_A": 0.7015675067117,
+  "revenue_share_intermittent": 0.5939342376358476,
+  "sbc_class_share": {
+    "intermittent": 0.7595605116431617,
+    "lumpy": 0.1204329288291243,
+    "smooth": 0.0974417841915382,
+    "erratic": 0.022564775336175794
+  },
+  "median_adi": 2.736842105263158,
+  "share_intermittent_weekly": 0.3689734339127583,
+  "share_intermittent_weekly_in_A": 0.12392829306313329,
+  "revenue_share_intermittent_weekly": 0.15889361729436635,
+  "share_skus_selling_less_than_half_the_days": 0.6555264020990489
+}

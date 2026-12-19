@@ -1,0 +1,13 @@
+[tool.pytest.ini_options]
+# Lets tests do `from utils.metrics import wape` (the reusable code lives in src/utils/).
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# Scripts start with a number (01_...), so they are not importable modules; that's intended.
+ignore = ["E501"]

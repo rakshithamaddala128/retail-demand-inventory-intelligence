@@ -1,0 +1,294 @@
+{
+  "rows_long_table": 59181090,
+  "expected_rows": 59181090,
+  "items": 3049,
+  "item_store_series": 30490,
+  "stores": 10,
+  "departments": 7,
+  "categories": 3,
+  "states": 3,
+  "first_date": "2011-01-29",
+  "last_date": "2016-05-22",
+  "days": 1941,
+  "d_num_range": [
+    1,
+    1941
+  ],
+  "date_gaps": 0,
+  "duplicate_keys": 0,
+  "rows_without_price_not_launched": 12299413,
+  "share_rows_without_price": 0.20782673992655423,
+  "rows_with_sales_but_no_price": 0,
+  "price_gaps_after_launch_rows": 0,
+  "negative_units_rows": 0,
+  "null_units_rows": 0,
+  "share_zero_sales_all_rows": 0.6799776584040612,
+  "share_zero_sales_launched_rows": 0.5960197626889499,
+  "share_item_stores_on_sale_from_day1": 0.358543784847491,
+  "median_launch_day_number": 155.0,
+  "total_units": 66927173,
+  "total_revenue_usd": 191577546.0414856,
+  "store_days_near_zero_sales": [
+    {
+      "store_id": "WI_1",
+      "date": "2011-02-02",
+      "u": 2.0
+    },
+    {
+      "store_id": "CA_4",
+      "date": "2011-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "WI_1",
+      "date": "2011-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "CA_2",
+      "date": "2011-12-25",
+      "u": 7.0
+    },
+    {
+      "store_id": "WI_3",
+      "date": "2011-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "TX_2",
+      "date": "2011-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "CA_3",
+      "date": "2011-12-25",
+      "u": 1.0
+    },
+    {
+      "store_id": "WI_2",
+      "date": "2011-12-25",
+      "u": 3.0
+    },
+    {
+      "store_id": "CA_1",
+      "date": "2011-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "TX_3",
+      "date": "2011-12-25",
+      "u": 2.0
+    },
+    {
+      "store_id": "TX_1",
+      "date": "2011-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "WI_3",
+      "date": "2012-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "CA_4",
+      "date": "2012-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "WI_1",
+      "date": "2012-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "CA_2",
+      "date": "2012-12-25",
+      "u": 2.0
+    },
+    {
+      "store_id": "WI_2",
+      "date": "2012-12-25",
+      "u": 3.0
+    },
+    {
+      "store_id": "TX_2",
+      "date": "2012-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "TX_1",
+      "date": "2012-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "TX_3",
+      "date": "2012-12-25",
+      "u": 2.0
+    },
+    {
+      "store_id": "CA_3",
+      "date": "2012-12-25",
+      "u": 4.0
+    },
+    {
+      "store_id": "CA_1",
+      "date": "2012-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "TX_1",
+      "date": "2013-12-25",
+      "u": 1.0
+    },
+    {
+      "store_id": "CA_3",
+      "date": "2013-12-25",
+      "u": 3.0
+    },
+    {
+      "store_id": "WI_1",
+      "date": "2013-12-25",
+      "u": 1.0
+    },
+    {
+      "store_id": "CA_4",
+      "date": "2013-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "WI_3",
+      "date": "2013-12-25",
+      "u": 1.0
+    },
+    {
+      "store_id": "WI_2",
+      "date": "2013-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "TX_3",
+      "date": "2013-12-25",
+      "u": 1.0
+    },
+    {
+      "store_id": "CA_1",
+      "date": "2013-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "CA_2",
+      "date": "2013-12-25",
+      "u": 2.0
+    },
+    {
+      "store_id": "TX_2",
+      "date": "2013-12-25",
+      "u": 11.0
+    },
+    {
+      "store_id": "TX_2",
+      "date": "2014-12-25",
+      "u": 7.0
+    },
+    {
+      "store_id": "CA_4",
+      "date": "2014-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "CA_3",
+      "date": "2014-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "WI_2",
+      "date": "2014-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "WI_3",
+      "date": "2014-12-25",
+      "u": 1.0
+    },
+    {
+      "store_id": "CA_2",
+      "date": "2014-12-25",
+      "u": 6.0
+    },
+    {
+      "store_id": "CA_1",
+      "date": "2014-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "TX_3",
+      "date": "2014-12-25",
+      "u": 6.0
+    },
+    {
+      "store_id": "WI_1",
+      "date": "2014-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "TX_1",
+      "date": "2014-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "TX_2",
+      "date": "2015-03-24",
+      "u": 131.0
+    },
+    {
+      "store_id": "WI_3",
+      "date": "2015-12-25",
+      "u": 1.0
+    },
+    {
+      "store_id": "TX_2",
+      "date": "2015-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "CA_4",
+      "date": "2015-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "CA_1",
+      "date": "2015-12-25",
+      "u": 0.0
+    },
+    {
+      "store_id": "WI_1",
+      "date": "2015-12-25",
+      "u": 2.0
+    },
+    {
+      "store_id": "TX_1",
+      "date": "2015-12-25",
+      "u": 1.0
+    },
+    {
+      "store_id": "CA_3",
+      "date": "2015-12-25",
+      "u": 4.0
+    },
+    {
+      "store_id": "TX_3",
+      "date": "2015-12-25",
+      "u": 3.0
+    },
+    {
+      "store_id": "CA_2",
+      "date": "2015-12-25",
+      "u": 2.0
+    },
+    {
+      "store_id": "WI_2",
+      "date": "2015-12-25",
+      "u": 1.0
+    }
+  ],
+  "runtime_seconds": 92.5
+}

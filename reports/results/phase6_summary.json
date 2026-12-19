@@ -1,0 +1,68 @@
+{
+  "window_d_num": [
+    1578,
+    1941
+  ],
+  "window_dates": [
+    "2015-05-25",
+    "2016-05-22"
+  ],
+  "store_days_excluded_as_closed": 1,
+  "skus_eligible_(ever>=2_units_per_day)": 9714,
+  "flagged_streaks_total": 54965,
+  "flagged_streaks_counted": 14648,
+  "long_streaks_over_28_days_not_counted": 1313,
+  "short_streaks_not_confirmed_by_empirical_check": 39004,
+  "skus_with_flag": 6419,
+  "share_eligible_skus_with_flag": 0.6607988470249125,
+  "est_lost_revenue_usd": 829635.08510582,
+  "est_lost_units": 354140.3478835979,
+  "window_revenue_usd": 45041667.120000005,
+  "lost_as_share_of_window_revenue": 0.018419280149988816,
+  "median_streak_days": 4.0,
+  "poisson_only_streaks": 53652,
+  "poisson_only_skus": 7990,
+  "poisson_only_est_lost_revenue_usd": 1372895.376243544,
+  "median_variance_to_mean_ratio_eligible_skus": 2.1933363559982197,
+  "share_eligible_skus_overdispersed_(ratio>1.5)": 0.8240683549516162,
+  "lost_revenue_by_store": {
+    "CA_3": 164894.0,
+    "WI_2": 109133.0,
+    "CA_1": 93700.0,
+    "CA_2": 78996.0,
+    "TX_2": 78039.0,
+    "TX_3": 75783.0,
+    "WI_3": 73799.0,
+    "WI_1": 63579.0,
+    "TX_1": 59728.0,
+    "CA_4": 31985.0
+  },
+  "lost_revenue_by_dept": {
+    "FOODS_3": 397025.0,
+    "HOUSEHOLD_1": 187867.0,
+    "FOODS_2": 110150.0,
+    "FOODS_1": 77887.0,
+    "HOBBIES_1": 38899.0,
+    "HOUSEHOLD_2": 16409.0,
+    "HOBBIES_2": 1399.0
+  },
+  "top5_store_dept": {
+    "CA_3 / FOODS_3": 68195,
+    "CA_1 / FOODS_3": 51008,
+    "CA_3 / HOUSEHOLD_1": 50463,
+    "WI_2 / FOODS_3": 45357,
+    "TX_2 / FOODS_3": 42378
+  },
+  "lost_revenue_share_by_abc": {
+    "A": 0.938,
+    "B": 0.0549,
+    "C": 0.0071
+  },
+  "alert_rule_min_zero_days_by_avg_units": {
+    "2": 3,
+    "3": 2,
+    "5": 2,
+    "10": 2,
+    "20": 2
+  }
+}

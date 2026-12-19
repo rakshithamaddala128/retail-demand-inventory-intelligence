@@ -1,0 +1,31 @@
+# --- Data: M5 competition rules forbid redistributing the data. NEVER commit it. ---
+data/
+*.zip
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# --- Secrets (none are needed for this project, but never commit them) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+.streamlit/secrets.toml
+credentials*.json
+service-account*.json
+kaggle.json
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
